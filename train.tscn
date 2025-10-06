@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://cmj3bvphqq3su"]
+
+[ext_resource type="Script" path="res://train.gd" id="1_30cxk"]
+[ext_resource type="PackedScene" uid="uid://6qn4nhwr0vb2" path="res://train_3d.tscn" id="2_y6l8g"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_milp7"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Train" type="Node2D"]
+script = ExtResource("1_30cxk")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(64, 64)
+render_target_update_mode = 4
+
+[node name="Train3D" parent="SubViewport" instance=ExtResource("2_y6l8g")]
+
+[node name="TrainSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 0.16, 0.16, 1)
+z_index = 2
+texture = SubResource("ViewportTexture_milp7")
+region_rect = Rect2(0, 0, 16, 16)

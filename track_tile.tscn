@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://4eomehlc7opt"]
+
+[ext_resource type="Texture2D" uid="uid://r3aub28dy7h3" path="res://Assets/TrackTile.png" id="1_31o0q"]
+[ext_resource type="Script" path="res://track_tile.gd" id="1_g8bvc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_udoea"]
+size = Vector2(16, 16)
+
+[node name="TrackTile" type="Area2D"]
+z_index = 1
+script = ExtResource("1_g8bvc")
+
+[node name="TrackSprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_31o0q")
+
+[node name="TrackCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_udoea")

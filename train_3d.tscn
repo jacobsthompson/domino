@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://6qn4nhwr0vb2"]
+
+[ext_resource type="ArrayMesh" uid="uid://bv7t55n4krjoo" path="res://Assets/Trainv3.obj" id="1_cim6a"]
+[ext_resource type="Shader" path="res://train_3d.gdshader" id="2_ubkna"]
+
+[sub_resource type="Environment" id="Environment_p5wn7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ml2kx"]
+render_priority = 0
+shader = ExtResource("2_ubkna")
+
+[node name="Train3D" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.967)
+environment = SubResource("Environment_p5wn7")
+projection = 1
+size = 1.641
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.503906, -0.86327, -0.0290421, 0.544361, 0.291289, 0.786652, -0.670634, -0.412208, 0.616713, -3.87656, 0.886397, 2.83189)
+light_indirect_energy = 0.0
+shadow_enabled = true
+directional_shadow_mode = 0
+
+[node name="TrainModel" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.0492404, 0, 0.00868241, 0, 0.05, 0, -0.00868241, 0, -0.0492404, 0, 0, 0)
+mesh = ExtResource("1_cim6a")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_ml2kx")

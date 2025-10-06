@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://cxlwntg8wxygb"]
+
+[ext_resource type="Script" path="res://domino_sprite.gd" id="1_wokkw"]
+[ext_resource type="Texture2D" uid="uid://v8ew4ooicfft" path="res://Assets/BaseDomino.png" id="2_p32fx"]
+[ext_resource type="Texture2D" uid="uid://dd5wp6itcn88k" path="res://Assets/DominoRim.png" id="2_r3wbi"]
+[ext_resource type="Texture2D" uid="uid://c42g1fkd25b4c" path="res://Assets/DominoFacesWhite.png" id="3_fn3c2"]
+
+[node name="DominoSprite" type="Node2D"]
+script = ExtResource("1_wokkw")
+
+[node name="BaseSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_p32fx")
+centered = false
+
+[node name="TopPipSprite" type="Sprite2D" parent="BaseSprite"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(1, 1)
+texture = ExtResource("3_fn3c2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 12, 12, 12)
+
+[node name="BotPipSprite" type="Sprite2D" parent="BaseSprite"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(7, 24)
+texture = ExtResource("3_fn3c2")
+region_enabled = true
+region_rect = Rect2(0, 12, 12, 12)
+
+[node name="RimSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_r3wbi")
+centered = false

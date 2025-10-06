@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://dbre27l4owo7n"]
+
+[ext_resource type="Script" path="res://domino.gd" id="2_6f8mk"]
+[ext_resource type="PackedScene" uid="uid://cxlwntg8wxygb" path="res://domino_sprite.tscn" id="3_5fjlm"]
+[ext_resource type="Script" path="res://top_domino.gd" id="3_ggb1d"]
+[ext_resource type="Script" path="res://bottom_domino.gd" id="4_i3dmi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_528yl"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1fes"]
+size = Vector2(16, 16)
+
+[node name="Domino" type="Node2D"]
+z_index = 1
+script = ExtResource("2_6f8mk")
+
+[node name="DominoSprite" parent="." instance=ExtResource("3_5fjlm")]
+position = Vector2(-8, -8)
+
+[node name="TopDomino" type="Area2D" parent="."]
+script = ExtResource("3_ggb1d")
+
+[node name="TopCollision" type="CollisionShape2D" parent="TopDomino"]
+shape = SubResource("RectangleShape2D_528yl")
+
+[node name="BottomDomino" type="Area2D" parent="."]
+position = Vector2(0, 16)
+script = ExtResource("4_i3dmi")
+
+[node name="BottomCollision" type="CollisionShape2D" parent="BottomDomino"]
+shape = SubResource("RectangleShape2D_e1fes")
+
+[connection signal="area_entered" from="TopDomino" to="TopDomino" method="_on_area_entered"]
+[connection signal="area_exited" from="TopDomino" to="TopDomino" method="_on_area_exited"]
+[connection signal="input_event" from="TopDomino" to="." method="_on_top_domino_input_event"]
+[connection signal="mouse_entered" from="TopDomino" to="." method="_on_top_domino_mouse_entered"]
+[connection signal="mouse_exited" from="TopDomino" to="." method="_on_top_domino_mouse_exited"]
+[connection signal="area_entered" from="BottomDomino" to="BottomDomino" method="_on_area_entered"]
+[connection signal="area_exited" from="BottomDomino" to="BottomDomino" method="_on_area_exited"]
+[connection signal="input_event" from="BottomDomino" to="." method="_on_bottom_domino_input_event"]
+[connection signal="mouse_entered" from="BottomDomino" to="." method="_on_bottom_domino_mouse_entered"]
+[connection signal="mouse_exited" from="BottomDomino" to="." method="_on_bottom_domino_mouse_exited"]

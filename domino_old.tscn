@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://dl8uvwef071t7"]
+
+[ext_resource type="Script" path="res://domino.gd" id="1_iku0a"]
+[ext_resource type="PackedScene" uid="uid://cxlwntg8wxygb" path="res://domino_sprite.tscn" id="2_70c86"]
+[ext_resource type="Script" path="res://domino_cast.gd" id="3_kr6go"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_528yl"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1fes"]
+size = Vector2(16, 16)
+
+[node name="Domino" type="CharacterBody2D"]
+input_pickable = true
+script = ExtResource("1_iku0a")
+
+[node name="DominoSprite" parent="." instance=ExtResource("2_70c86")]
+position = Vector2(-8, -16)
+
+[node name="TopCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_528yl")
+
+[node name="TopMCast" type="RayCast2D" parent="TopCollision"]
+target_position = Vector2(0, -12)
+script = ExtResource("3_kr6go")
+
+[node name="TopLCast" type="RayCast2D" parent="TopCollision"]
+target_position = Vector2(-12, 0)
+
+[node name="TopRCast" type="RayCast2D" parent="TopCollision"]
+target_position = Vector2(12, 0)
+
+[node name="BottomCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_e1fes")
+
+[node name="BotMCast" type="RayCast2D" parent="BottomCollision"]
+target_position = Vector2(0, 12)
+
+[node name="BotLCast" type="RayCast2D" parent="BottomCollision"]
+target_position = Vector2(-12, 0)
+
+[node name="BotRCast" type="RayCast2D" parent="BottomCollision"]
+target_position = Vector2(12, 0)
+
+[node name="OverlapCast" type="RayCast2D" parent="."]
+position = Vector2(0, -4)
+target_position = Vector2(0, 24)
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="mouse_shape_entered" from="." to="." method="_on_mouse_shape_entered"]
